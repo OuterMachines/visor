@@ -1,0 +1,49 @@
+{
+  "kernel": {
+    "series": "6.1",
+    "version": "6.1.194",
+    "url": "https://cdn.kernel.org/pub/linux/kernel/v6.x/linux-6.1.194.tar.xz",
+    "sha256": "d89a1bde5bb55bd15cb2a25403b71b16f34df137108280469c69323ba3ab155b",
+    "bytes": 136172368,
+    "checkedAgainst": {
+      "sums": "https://cdn.kernel.org/pub/linux/kernel/v6.x/sha256sums.asc",
+      "signer": "Kernel.org checksum autosigner <autosigner@kernel.org>",
+      "fingerprint": "B8868C80BA62A1FFFAF5FDA9632D3A06589DA6B1",
+      "key": "https://cdn.kernel.org/.well-known/openpgpkey/hu/ew8uiogxwri7d3fuioqgt7u1d5sngorx?l=autosigner",
+      "verifiedWith": "gpgv 2.4.4 in the builder image, --network none",
+      "checkedAt": "2026-12-07"
+    }
+  },
+  "builder": {
+    "image": "ubuntu@sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391",
+    "platform": "linux/arm64",
+    "ubuntuSnapshot": "https://snapshot.ubuntu.com/ubuntu/20261209T000000Z",
+    "packages": [
+      "build-essential",
+      "bc",
+      "bison",
+      "flex",
+      "libelf-dev",
+      "libssl-dev",
+      "cpio",
+      "perl",
+      "xz-utils",
+      "gcc-x86-64-linux-gnu",
+      "binutils-x86-64-linux-gnu"
+    ]
+  },
+  "outputs": {
+    "apple-arm64": {
+      "sha256": "82369b09481eb4080c122ed40bd9a7f24033a958909634d3a564ebd6741f6aca",
+      "bytes": 38969856
+    },
+    "firecracker-arm64": {
+      "sha256": "ef5e6ce4fc587ba7c8374c942280bbddb613ee94273bd3f1d27ae30555c24f85",
+      "bytes": 38969856
+    },
+    "firecracker-x86_64": {
+      "sha256": "c402b130f6aa6a5ec11a5b261724f34a3af2e06590aae089d6e78013c3d27b0f",
+      "bytes": 77644880
+    }
+  }
+}

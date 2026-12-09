@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json.schemastore.org/package.json",
+  "name": "@outermachines/visor",
+  "version": "0.1.1",
+  "type": "module",
+  "description": "Fresh, isolated Linux and macOS VMs on hardware you own: boot, snapshot, save, fork, run commands in and network them on an Apple-silicon Mac or a Linux host with KVM.",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/OuterMachines/visor.git"
+  },
+  "homepage": "https://github.com/OuterMachines/visor#readme",
+  "bugs": {
+    "url": "https://github.com/OuterMachines/visor/issues"
+  },
+  "keywords": [
+    "vm",
+    "virtual-machine",
+    "sandbox",
+    "firecracker",
+    "apple-virtualization",
+    "agents",
+    "coding-agents",
+    "secrets"
+  ],
+  "bin": {
+    "visor": "./src/cli/main.ts"
+  },
+  "files": [
+    "dist",
+    "src",
+    "images",
+    "guest",
+    "agent",
+    "init",
+    "kernel",
+    "README.md",
+    "AGENTS.md",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "imports": {
+    "#visor/manifest": "./package.json",
+    "#visor/kernel-pins": "./kernel/pins.json",
+    "#visor/scenarios/*": "./scenarios/*.ts",
+    "#visor/*": "./src/*.ts"
+  },
+  "exports": {
+    ".": {
+      "types": "./src/client/visor.ts",
+      "development": "./src/client/visor.ts",
+      "default": "./dist/client/visor.js"
+    },
+    "./client": {
+      "types": "./src/client/visor.ts",
+      "development": "./src/client/visor.ts",
+      "default": "./dist/client/visor.js"
+    },
+    "./*": {
+      "types": "./src/*.ts",
+      "development": "./src/*.ts",
+      "default": "./dist/*.js"
+    }
+  },
+  "scripts": {
+    "typecheck": "effect-tsgo tsrs --noEmit && effect-tsgo tsrs -p tsconfig.scripts.json",
+    "build": "effect-tsgo tsrs --declaration --declarationMap",
+    "scenarios": "bun x --bun vitest run --config vitest.config.ts",
+    "check:boundary": "bun --conditions=development scripts/check-boundary.ts",
+    "preflight": "bun --conditions=development scripts/preflight.ts",
+    "build:network": "bun --conditions=development scripts/build-network.ts",
+    "build:agent": "bun --conditions=development scripts/build-agent.ts",
+    "build:init": "bun --conditions=development scripts/build-init.ts",
+    "build:kernel": "bun --conditions=development scripts/build-kernel.ts",
+    "build:firecracker-broker": "bun --conditions=development scripts/build-firecracker-broker.ts",
+    "build:firecracker": "bun run build:agent && bun run build:network && bun run build:firecracker-broker --architecture $(bun -p process.arch) --output .build/firecracker/linux-$(bun -p process.arch)/broker && bun build --compile --target=bun-linux-$(bun -p process.arch) --conditions=development src/firecracker/worker-main.ts --outfile .build/firecracker/linux-$(bun -p process.arch)/worker",
+    "build:apple": "env SWIFTPM_MODULECACHE_OVERRIDE=$PWD/.build/ModuleCache CLANG_MODULE_CACHE_PATH=$PWD/.build/ModuleCache swift build --package-path apple --scratch-path $PWD/.build/apple --cache-path $PWD/.build/swiftpm-cache --config-path $PWD/.build/swiftpm-config --security-path $PWD/.build/swiftpm-security --disable-sandbox --configuration release --product visor-apple-helper && env SWIFTPM_MODULECACHE_OVERRIDE=$PWD/.build/ModuleCache CLANG_MODULE_CACHE_PATH=$PWD/.build/ModuleCache swift build --package-path apple --scratch-path $PWD/.build/apple --cache-path $PWD/.build/swiftpm-cache --config-path $PWD/.build/swiftpm-config --security-path $PWD/.build/swiftpm-security --disable-sandbox --configuration release --product visor-macos-template-builder && bun run build:network",
+    "sign:apple": "codesign --force --options runtime --sign - --entitlements apple/visor-apple-helper.entitlements .build/apple/release/visor-apple-helper && codesign --force --options runtime --sign - --entitlements apple/visor-apple-helper.entitlements .build/apple/release/visor-macos-template-builder"
+  },
+  "dependencies": {
+    "@effect/platform-bun": "4.1.3",
+    "effect": "4.1.3"
+  },
+  "devDependencies": {
+    "@effect/tsgo": "0.73.2",
+    "@effect/vitest": "4.1.3",
+    "@types/bun": "1.4.5",
+    "@types/node": "^24.10.13",
+    "vitest": "5.1.1"
+  },
+  "packageManager": "bun@1.4.5"
+}

@@ -1,0 +1,48 @@
+visor
+Copyright 2026 John Osman-Short
+
+apple/Sources/VisorMacTemplateBuilder/OfflinePatcher.swift is adapted from
+Lume's MacOSOfflineSetupPatcher.swift and DiskImageSession.swift
+(https://github.com/trycua/cua, libs/lume). Their license:
+
+MIT License
+
+Copyright (c) 2025 Cua AI, Inc.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+network/ is adapted from the Cua network gateway (cua-netgw,
+https://github.com/trycua/cua, libs/cua/netgw), Cua AI, Inc., under the MIT
+License, and includes software from gvisor-tap-vsock
+(https://github.com/containers/gvisor-tap-vsock), version v0.9.0, under the
+Apache License, Version 2.0:
+
+  - network/gateway.go, network/forward.go and network/dhcp.go are adapted
+    from cua-netgw, itself adapted from gvisor-tap-vsock's
+    pkg/virtualnetwork, pkg/services/forwarder and pkg/services/dhcp. Each
+    carries the Apache-2.0 header and a MODIFIED note that says what changed.
+  - gvisor-tap-vsock's pkg/tap, pkg/transport and pkg/types are Go module
+    dependencies, unmodified, pinned in network/go.mod and network/go.sum.
+
+network/NOTICE says which file comes from which, and network/LICENSES holds
+both licenses (MIT-cua-netgw.txt and Apache-2.0-gvisor-tap-vsock.txt). The
+network card also depends on gVisor (Apache-2.0), miekg/dns (BSD-3-Clause),
+inetaf/tcpproxy (Apache-2.0), sirupsen/logrus (MIT), insomniacslk/dhcp
+(BSD-3-Clause) and golang.org/x modules (BSD-3-Clause), whose licenses are in
+the Go module cache entries network/go.sum pins.
